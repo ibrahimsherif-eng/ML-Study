@@ -1,8 +1,6 @@
 # Machine Learning Study Notes
 
-![NumPy, SciPy, scikit-learn and Jupyter](docs/assets/stack.svg)
-
-My working notes and Python experiments while studying machine learning with [Stanford CS229](https://cs229.stanford.edu/) as a primary reference. I use small datasets to connect equations to code, from a gradient update to a complete training loop.
+These notes and Python notebooks follow my study of machine learning using [Stanford CS229](https://cs229.stanford.edu/) as a primary reference. Each lesson connects a mathematical idea to an experiment. For a complete example, start with [the handwritten network](#backpropagation-case-study).
 
 [Reading path](#reading-path) · [Run an experiment](#run-an-experiment) · [Backpropagation case study](#backpropagation-case-study) · [Next steps](#next-steps)
 
@@ -22,7 +20,7 @@ python -m pip install jupyterlab numpy pandas scipy matplotlib seaborn scikit-le
 python -m jupyter lab
 ```
 
-Open a lesson's `Notes.md` and `Notebook.ipynb` side by side. In a working copy, point `pd.read_csv` to the lesson's `Dataset.csv` before running the cells in order. Several notebooks reference machine-specific paths or earlier filenames. Lesson 10 has two similarly named folders, so pick the one containing the notebook.
+Open a lesson's `Notes.md` and `Notebook.ipynb` side by side. In a working copy, point `pd.read_csv` to the lesson's `Dataset.csv` before running the cells in order. Several notebooks reference machine-specific paths or earlier filenames. Run Jupyter from the lesson directory if you use a relative path such as `pd.read_csv("Dataset.csv")`. Lesson 10 has two similarly named folders, so pick the one containing the notebook.
 
 For a first exercise, find `batch_gradient_descent` in lesson 01, change one parameter at a time and compare the loss curves. In lesson 08, follow `forward`, `compute_loss` and `backward` through one update.
 
@@ -60,7 +58,7 @@ The notebook drops the row number, customer identifier and surname before modeli
 | NumPy backpropagation | 85.55% | 0.8512 |
 | scikit-learn MLP reference | 83.10% | 0.7910 |
 
-The NumPy network’s positive-class precision was 75%, but recall was only 43.49%. That trade-off matters if missing a customer likely to leave is costly. The implementations use different training procedures, so this one run cannot establish that one framework is generally better.
+The NumPy network flagged 236 examples as exits. Of these, 177 were correct, giving 75% precision. Of the 407 actual exits it detected only 177, giving 43.49% recall. That trade-off matters if missing a customer likely to leave is costly. The implementations use different training procedures, so this one run cannot establish that one framework is generally better.
 
 ### Exercises to try
 
